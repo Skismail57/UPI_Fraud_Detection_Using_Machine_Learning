@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import {
   Ban,
   Loader2,
@@ -8,15 +9,6 @@ import {
   Timer,
   Wallet,
 } from "lucide-react";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
 import {
   useGeo,
   useHourly,
@@ -28,10 +20,25 @@ import {
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card } from "@/components/ui/Card";
 import { StatCard } from "@/components/ui/StatCard";
-import { TrendChart } from "@/components/charts/TrendChart";
-import { DecisionDonut, decisionSlices } from "@/components/charts/DecisionDonut";
+import { ChartFallback } from "@/components/charts/ChartFallback";
+import { decisionSlices } from "@/components/charts/decisions";
 import { DecisionLegend } from "@/components/DecisionLegend";
 import { cn, formatINR, formatNumber } from "@/lib/utils";
+
+// Charts are code-split: the tables and stat cards render immediately, the
+// recharts bundle streams in afterwards.
+const TrendChart = dynamic(
+  () => import("@/components/charts/TrendChart").then((m) => m.TrendChart),
+  { ssr: false, loading: () => <ChartFallback height={260} /> },
+);
+const DecisionDonut = dynamic(
+  () => import("@/components/charts/DecisionDonut").then((m) => m.DecisionDonut),
+  { ssr: false, loading: () => <ChartFallback height={260} /> },
+);
+const HourlyFraudChart = dynamic(
+  () => import("@/components/charts/HourlyFraudChart").then((m) => m.HourlyFraudChart),
+  { ssr: false, loading: () => <ChartFallback height={240} /> },
+);
 
 export default function AnalyticsPage() {
   const { data: series, isLoading: seriesLoading } = useTimeseries(180);
@@ -124,25 +131,7 @@ export default function AnalyticsPage() {
           {hourlyRows.length === 0 ? (
             <Empty label="No hourly data yet." />
           ) : (
-            <ResponsiveContainer width="100%" height={240}>
-              <BarChart data={hourlyRows} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-                <CartesianGrid stroke="rgba(148,163,184,0.16)" vertical={false} />
-                <XAxis dataKey="hour" stroke="#7C8FA1" fontSize={10} tickLine={false} axisLine={false} />
-                <YAxis stroke="#7C8FA1" fontSize={11} tickLine={false} axisLine={false} />
-                <Tooltip
-                  cursor={{ fill: "rgba(15,157,138,0.08)" }}
-                  contentStyle={{
-                    background: "rgba(14,22,33,0.94)",
-                    border: "1px solid rgba(255,255,255,0.1)",
-                    borderRadius: 12,
-                    fontSize: 12,
-                    color: "#E8EEF2",
-                  }}
-                  labelStyle={{ color: "#9AAAB8" }}
-                />
-                <Bar dataKey="rate" fill="#D64545" radius={[6, 6, 0, 0]} name="Fraud %" />
-              </BarChart>
-            </ResponsiveContainer>
+            <HourlyFraudChart data={hourlyRows} />
           )}
         </Card>
 

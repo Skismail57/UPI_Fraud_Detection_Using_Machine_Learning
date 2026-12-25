@@ -1,6 +1,6 @@
 import { DECISIONS, type Decision } from "@/lib/api";
 import { DECISION_META } from "./DecisionChip";
-import { DECISION_COLOR } from "./charts/DecisionDonut";
+import { DECISION_COLOR } from "./charts/decisions";
 
 /** Ordered legend for the five graded decisions — colour paired with icon + label. */
 export function DecisionLegend({

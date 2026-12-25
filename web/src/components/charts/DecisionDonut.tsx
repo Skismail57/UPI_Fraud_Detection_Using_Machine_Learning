@@ -1,22 +1,9 @@
 "use client";
 
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
-import { DECISIONS, type Decision } from "@/lib/api";
+import type { Decision } from "@/lib/api";
 import { DECISION_META } from "@/components/DecisionChip";
-
-/** Semantic colours — green (approve) → amber (warn/step-up) → red (hold/block). */
-export const DECISION_COLOR: Record<Decision, string> = {
-  APPROVE: "#2EA36B",
-  WARN: "#E5A100",
-  STEP_UP: "#C98A00",
-  HOLD: "#D64545",
-  BLOCK: "#9E3232",
-};
-
-export interface DecisionSlice {
-  decision: Decision;
-  value: number;
-}
+import { DECISION_COLOR, type DecisionSlice } from "./decisions";
 
 export function DecisionDonut({ data }: { data: DecisionSlice[] }) {
   const slices = data.filter((d) => d.value > 0);
@@ -54,15 +41,4 @@ export function DecisionDonut({ data }: { data: DecisionSlice[] }) {
       </PieChart>
     </ResponsiveContainer>
   );
-}
-
-/** Full ordered list (incl. zero counts) for legends / summaries. */
-export function decisionSlices(
-  decisions: Record<Decision, number> | undefined,
-): DecisionSlice[] {
-  if (!decisions) return [];
-  return DECISIONS.map((decision) => ({
-    decision,
-    value: decisions[decision] ?? 0,
-  }));
 }

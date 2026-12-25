@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import {
   Activity,
@@ -10,22 +11,20 @@ import {
   Loader2,
   PlusCircle,
 } from "lucide-react";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
 import type { ThreatIndicator } from "@/lib/api";
 import { useCreateThreat, useThreats, useUpdateThreat } from "@/lib/hooks";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card } from "@/components/ui/Card";
 import { StatCard } from "@/components/ui/StatCard";
 import { Badge, type Tone } from "@/components/ui/Badge";
+import { ChartFallback } from "@/components/charts/ChartFallback";
 import { cn } from "@/lib/utils";
+
+// Chart is code-split: the feed renders first, recharts loads after.
+const ThreatTypeChart = dynamic(
+  () => import("@/components/charts/ThreatTypeChart").then((m) => m.ThreatTypeChart),
+  { ssr: false, loading: () => <ChartFallback height={220} /> },
+);
 
 const THREAT_TYPES = ["upi_id", "device", "merchant", "ip", "bank_bin"] as const;
 
@@ -88,36 +87,7 @@ export default function ThreatPage() {
               No indicators yet.
             </div>
           ) : (
-            <ResponsiveContainer width="100%" height={220}>
-              <BarChart data={chartData} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-                <CartesianGrid stroke="#1E2A4A" vertical={false} />
-                <XAxis
-                  dataKey="type"
-                  stroke="#5F7397"
-                  fontSize={11}
-                  tickLine={false}
-                  axisLine={false}
-                />
-                <YAxis
-                  stroke="#5F7397"
-                  fontSize={11}
-                  tickLine={false}
-                  axisLine={false}
-                  allowDecimals={false}
-                />
-                <Tooltip
-                  cursor={{ fill: "rgba(59,130,246,0.08)" }}
-                  contentStyle={{
-                    background: "rgba(10,17,40,0.92)",
-                    border: "1px solid rgba(255,255,255,0.1)",
-                    borderRadius: 12,
-                    fontSize: 12,
-                  }}
-                  labelStyle={{ color: "#9DB0CC" }}
-                />
-                <Bar dataKey="count" fill="#3B82F6" radius={[6, 6, 0, 0]} name="Count" />
-              </BarChart>
-            </ResponsiveContainer>
+            <ThreatTypeChart data={chartData} />
           )}
         </Card>
 

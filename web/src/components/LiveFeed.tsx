@@ -5,7 +5,7 @@ import { Inbox } from "lucide-react";
 import type { Transaction } from "@/lib/api";
 import { useLive } from "@/lib/store";
 import { DecisionChip } from "./DecisionChip";
-import { DECISION_COLOR } from "./charts/DecisionDonut";
+import { DECISION_COLOR } from "./charts/decisions";
 import { formatINR } from "@/lib/utils";
 
 export function LiveFeed({

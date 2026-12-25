@@ -12,7 +12,7 @@ import { useOverview, useRealtime } from "@/lib/hooks";
 import { useLive } from "@/lib/store";
 import { DECISIONS, type Decision } from "@/lib/api";
 import { DECISION_META } from "@/components/DecisionChip";
-import { DECISION_COLOR } from "@/components/charts/DecisionDonut";
+import { DECISION_COLOR } from "@/components/charts/decisions";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Card } from "@/components/ui/Card";
 import { LiveFeed } from "@/components/LiveFeed";

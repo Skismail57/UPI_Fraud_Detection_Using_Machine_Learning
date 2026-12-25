@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import {
   Activity,
   Ban,
@@ -15,11 +16,21 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Card } from "@/components/ui/Card";
 import { StatCard } from "@/components/ui/StatCard";
 import { Badge } from "@/components/ui/Badge";
-import { TrendChart } from "@/components/charts/TrendChart";
-import { DecisionDonut, decisionSlices } from "@/components/charts/DecisionDonut";
+import { ChartFallback } from "@/components/charts/ChartFallback";
+import { decisionSlices } from "@/components/charts/decisions";
 import { DecisionLegend } from "@/components/DecisionLegend";
 import { LiveFeed } from "@/components/LiveFeed";
 import { formatINR, formatNumber } from "@/lib/utils";
+
+// Charts are code-split: the shell paints first, recharts loads after.
+const TrendChart = dynamic(
+  () => import("@/components/charts/TrendChart").then((m) => m.TrendChart),
+  { ssr: false, loading: () => <ChartFallback height={260} /> },
+);
+const DecisionDonut = dynamic(
+  () => import("@/components/charts/DecisionDonut").then((m) => m.DecisionDonut),
+  { ssr: false, loading: () => <ChartFallback height={260} /> },
+);
 
 export default function CommandCenterPage() {
   const { data: overview } = useOverview();

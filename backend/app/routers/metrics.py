@@ -192,14 +192,38 @@ def compute_merchants(db: Session, limit: int, window_minutes: int | None = None
     if window is not None:
         stmt = stmt.where(Transaction.ts >= utcnow() - timedelta(minutes=window))
     rows = db.execute(stmt).all()
+    # Masking is lossy, so two distinct merchants can share a display label
+    # (e.g. merchant1239@bharatpay and merchant9239@bharatpay -> m***9@bharatpay).
+    # Merge those collisions so the identifier stays unique for callers that key
+    # a list on it, and the volume shown matches the single visible label.
+    merged: dict[str, dict] = {}
+    for row in rows:
+        label = mask_identifier(row.merchant)
+        count = int(row.count)
+        amount_sum = float(row.avg_amount or 0.0) * count
+        fraud = int(row.fraud_count or 0)
+        entry = merged.get(label)
+        if entry is None:
+            merged[label] = {
+                "merchant": label,
+                "count": count,
+                "fraud_count": fraud,
+                "_amount_sum": amount_sum,
+            }
+        else:
+            entry["count"] += count
+            entry["fraud_count"] += fraud
+            entry["_amount_sum"] += amount_sum
     return [
         {
-            "merchant": mask_identifier(row.merchant),
-            "count": int(row.count),
-            "fraud_count": int(row.fraud_count or 0),
-            "avg_amount": round(float(row.avg_amount or 0.0), 4),
+            "merchant": entry["merchant"],
+            "count": entry["count"],
+            "fraud_count": entry["fraud_count"],
+            "avg_amount": round(entry["_amount_sum"] / entry["count"], 4)
+            if entry["count"]
+            else 0.0,
         }
-        for row in rows
+        for entry in merged.values()
     ]
 
 
@@ -399,7 +423,11 @@ def compute_top_payees(db: Session, limit: int) -> list[dict]:
     then ranked by *risk* -- ``max(avg risk, fraud share)`` -- not by volume.
     """
     limit = max(1, min(limit, 100))
-    out: list[dict] = []
+    # Masking is lossy, so distinct payees can collapse to one display label
+    # (e.g. user1237@demo and user9237@demo -> u***7@demo). Merge those so the
+    # identifier stays unique for callers that key a list on it, and the totals
+    # shown match the single visible label.
+    merged: dict[tuple[str, str], dict] = {}
     for column, kind in ((Transaction.upi_id, "upi_id"), (Transaction.merchant, "merchant")):
         rows = db.execute(
             select(
@@ -414,19 +442,38 @@ def compute_top_payees(db: Session, limit: int) -> list[dict]:
             .limit(limit * 5)
         ).all()
         for row in rows:
+            label = mask_identifier(row.identifier)
             total = int(row.total)
             fraud = int(row.fraud or 0)
             avg_risk = float(row.avg_risk or 0.0)
-            out.append(
-                {
-                    "identifier": mask_identifier(row.identifier),
+            entry = merged.get((label, kind))
+            if entry is None:
+                merged[(label, kind)] = {
+                    "identifier": label,
                     "type": kind,
                     "total": total,
                     "fraud": fraud,
-                    "avg_risk": round(avg_risk, 6),
-                    "risk": round(max(avg_risk, fraud / total if total else 0.0), 6),
+                    "_risk_sum": avg_risk * total,
                 }
-            )
+            else:
+                entry["total"] += total
+                entry["fraud"] += fraud
+                entry["_risk_sum"] += avg_risk * total
+    out: list[dict] = []
+    for entry in merged.values():
+        total = entry["total"]
+        fraud = entry["fraud"]
+        avg_risk = entry["_risk_sum"] / total if total else 0.0
+        out.append(
+            {
+                "identifier": entry["identifier"],
+                "type": entry["type"],
+                "total": total,
+                "fraud": fraud,
+                "avg_risk": round(avg_risk, 6),
+                "risk": round(max(avg_risk, fraud / total if total else 0.0), 6),
+            }
+        )
     out.sort(key=lambda item: (item["risk"], item["fraud"], item["total"]), reverse=True)
     return out[:limit]
 
