@@ -263,36 +263,9 @@ Copy [`backend/.env.example`](backend/.env.example) to `backend/.env` and adjust
 
 ## Security and authorisation
 
-This is a **research prototype on synthetic data** — see [License](#license). The application itself is hardened so that visitors cannot reconfigure it:
+The platform is hardened so a public visitor cannot reconfigure it. Every write to rules, the threat feed and team/RBAC requires the owner's `ADMIN_KEY` — enforced in the **backend** (`require_admin` + `PermissionMiddleware`), never by merely hiding a button, because the API can always be called directly. The demo is read-only by default, and PBKDF2 password hashing, HMAC-signed tokens, identifier masking, token-bucket rate limiting and a hash-chained audit log are all in place.
 
-**Owner-gated configuration (enforced in the backend, not by hiding buttons).**
-
-Every write to rules, the threat feed and team/RBAC is protected by a FastAPI dependency that requires the owner's `ADMIN_KEY` via the `X-Admin-Key` header:
-
-```python
-# backend/app/security.py  (simplified)
-def require_admin(request: Request, x_admin_key: str = Header(default="")):
-    expected = _configured_admin_key(request)          # settings.admin_key
-    if not expected or not x_admin_key or not hmac.compare_digest(x_admin_key, expected):
-        raise HTTPException(status_code=403, detail="Admin access only")
-
-# backend/app/routers/rules.py
-@router.patch("/rules/{rule_id}", dependencies=[Depends(require_admin)])
-def update_rule(rule_id: str, payload: RuleUpdate): ...
-```
-
-- The same protection covers `POST /rules`, `POST/PATCH /threats` and `PATCH /team`.
-- A `PermissionMiddleware` additionally maps `/api/rules → manage_rules`, `/api/threats → manage_threats`, `/api/team → manage_team`; when `AUTH_ENABLED=false` **and** `DEMO_READONLY=true`, all such writes are rejected with **HTTP 403** so an anonymous visitor can never change settings, while scoring / investigation flows keep working.
-- **Set `ADMIN_KEY` to a long random value in your host's environment settings.** Never commit it, and never put it in frontend code — hiding a button is never enough, because the API can always be called directly.
-
-**Other safeguards**
-
-- **PBKDF2** password hashing (120k iterations, per-user salt) and **HMAC-signed** bearer tokens with expiry.
-- **Role-based access control** with a permission catalog; owner override for break-glass writes.
-- **Identifier masking** (`user123@upi → u***3@upi`) on display surfaces.
-- **Token-bucket rate limiting** (HTTP 429, health checks exempt).
-- **Hash-chained, tamper-evident audit log** — each row commits to the previous row's SHA-256 digest (`services/audit.py`), so editing or deleting any row breaks verification of every later row.
-- **Data safety** — never stores or logs a PIN, OTP or bank secret; a human review path always exists and a model score alone never permanently freezes an account.
+**Set `ADMIN_KEY` to a long random value in your host's environment settings** (never commit it, never put it in frontend code). See [SECURITY.md](SECURITY.md) for the full security model and a deployment hardening checklist.
 
 ---
 
