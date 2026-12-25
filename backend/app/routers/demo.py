@@ -1,6 +1,6 @@
 """Public-demo helpers: simulated-data disclosure and a one-click reset.
 
-The console is a portfolio demo running entirely on **simulated** data. These
+The console is a demo running entirely on **simulated** data. These
 endpoints make that explicit and let a visitor return the environment to a clean
 state after experimenting with the mutable, demo-safe flows (simulate, scam
 check, reports, cases) without ever touching configuration.
