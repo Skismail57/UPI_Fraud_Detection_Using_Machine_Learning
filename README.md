@@ -4,7 +4,7 @@
 
 **A real-time risk engine that scores every UPI payment *before the money moves*, then approves, warns, steps up, holds or blocks it — and explains the decision in plain language.**
 
-India reported **19.45 lakh UPI fraud cases worth ₹1,701 crore** from April to November 2026 — more than the whole of FY26. Most losses happen when the victim enters the *correct* PIN, so a password check cannot stop them. This engine judges the **payee, the context and the behaviour** instead.
+India reported **19.45 lakh UPI fraud cases worth ₹1,701 crore** from April to November 2025 — more than the whole of FY25. Most losses happen when the victim enters the *correct* PIN, so a password check cannot stop them. This engine judges the **payee, the context and the behaviour** instead.
 
 > **Synthetic data only.** Live UPI data is private banking data and is not available to student or independent projects, so the platform generates its own realistic stream (users, merchants, devices and scripted scams). It **never** collects a real UPI PIN, OTP or bank detail; every identifier is fictional (`user123@demo`) under a fictional bank and app name.
 
@@ -448,7 +448,7 @@ Released under the **MIT License**. You are free to use, copy, modify, merge, pu
 
 See the full [LICENSE](LICENSE) for the exact terms.
 
-> © 2026 S K Ismail
+> © 2025 S K Ismail
 
 ---
 
