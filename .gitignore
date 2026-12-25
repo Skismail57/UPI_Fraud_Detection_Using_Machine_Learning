@@ -39,12 +39,31 @@ logs/
 .DS_Store
 Thumbs.db
 
-# Model files (optional, remove if you want to include models)
-# *.pkl
-# *.h5
+# Trained model artifacts (regenerated locally via pipeline.train)
+*.pkl
+*.h5
+*.joblib
+# Keep model metrics sidecars (small JSON, useful for the Model Health page)
+!models/*.json
+# Ship the small trained models too so a clean deploy works out of the box
+!models/*.pkl
 
-# Data files (optional, remove if you want to include data)
-# data/
+# Datasets and local DB (kept local; a clean deploy falls back to the synthetic stream)
+data/*
+!data/.gitkeep
+*.parquet
+*.db
+*.sqlite
+*.sqlite3
+PS_20174392719_1491204439457_log.csv
 
-# Docker
-.dockerignore
+# Next.js
+web/.next/
+web/node_modules/
+web/out/
+
+# IDE / tooling
+.trae/
+.trae-*
+.idea/
+.vscode/

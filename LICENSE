@@ -1,21 +1,40 @@
-MIT License
+Copyright (c) 2026 S K Ismail. All Rights Reserved.
 
-Copyright (c) 2025 S K Ismail
+PROPRIETARY LICENSE — NO USE WITHOUT WRITTEN PERMISSION
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This repository, including all source code, machine-learning models, datasets,
+documentation, designs, screenshots and any other materials contained in it
+(together, the "Software"), is the exclusive property of the copyright holder.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+NO LICENSE OR RIGHT IS GRANTED. No part of the Software may be used, copied,
+reproduced, modified, adapted, translated, merged, published, distributed,
+sublicensed, sold, hosted, deployed, or otherwise exploited, in whole or in
+part, by any person or organisation, for any purpose (commercial or
+non-commercial), without the prior, explicit and written authorisation of the
+copyright holder.
+
+In particular, and without limitation, you may NOT:
+
+  1. copy, fork, clone, mirror or re-upload this repository or any part of it;
+  2. use the Software, or any derivative of it, in any product, service,
+     coursework, portfolio, competition, publication or commercial offering;
+  3. train, fine-tune, distil or otherwise derive any model from the Software
+     or its artifacts;
+  4. remove, obscure or alter this notice, any copyright notice, or any
+     attribution contained in the Software.
+
+Viewing this repository on the hosting platform does not grant any licence.
+
+To request permission, contact the copyright holder and obtain a signed,
+written grant before using any part of the Software. Permission is granted
+only for the exact scope stated in that written grant and may be revoked.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Unauthorised use of the Software is a breach of copyright and may result in
+civil and/or criminal liability.

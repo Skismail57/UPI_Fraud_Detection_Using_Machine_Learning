@@ -1,0 +1,26 @@
+{
+  "model": "rules_baseline",
+  "kind": "rules",
+  "flag_threshold": 0.6,
+  "classification": {
+    "precision": 0.0999,
+    "recall": 0.5329,
+    "f1": 0.1682,
+    "true_positives": 607,
+    "false_positives": 5470,
+    "false_negatives": 532,
+    "true_negatives": 133092,
+    "false_positive_rate": 0.03948,
+    "pr_auc": 0.3059,
+    "roc_auc": 0.7517,
+    "auc": null
+  },
+  "rupee_impact": {
+    "value_fraud_caught": 263860810.41,
+    "value_fraud_missed": 263946013.41,
+    "value_genuine_delayed": 258336247.89,
+    "fraud_events_caught": 607,
+    "fraud_events_missed": 532,
+    "genuine_events_delayed": 5470
+  }
+}

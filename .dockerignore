@@ -1,0 +1,38 @@
+# Version control / tooling
+.git
+.gitignore
+.github
+.trae/
+.trae-*
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+logs/
+*.log
+
+# Node / Next.js
+web/node_modules/
+web/.next/
+web/out/
+
+# Large local datasets (a clean build falls back to the synthetic stream)
+data/*.parquet
+data/*.csv
+*.db
+*.sqlite
+*.sqlite3
+
+# Local environment
+.env
+.env.local
+backend/.env
+
+# Docs assets (not needed in runtime images)
+docs/images/

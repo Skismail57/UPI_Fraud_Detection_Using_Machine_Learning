@@ -1,0 +1,143 @@
+{
+  "model": "lightgbm",
+  "kind": "supervised",
+  "class_balance": "class_weight=balanced",
+  "n_estimators": 400,
+  "operating_points": {
+    "threshold": 0.000184,
+    "at_0_5": {
+      "precision": 0.9572,
+      "recall": 0.9219,
+      "f1": 0.9392,
+      "true_positives": 1050,
+      "false_positives": 47,
+      "false_negatives": 89,
+      "true_negatives": 138515,
+      "false_positive_rate": 0.00034,
+      "pr_auc": 0.9683,
+      "roc_auc": 0.998
+    },
+    "at_target_fpr": {
+      "precision": 0.4453,
+      "recall": 0.9763,
+      "f1": 0.6117,
+      "true_positives": 1112,
+      "false_positives": 1385,
+      "false_negatives": 27,
+      "true_negatives": 137177,
+      "false_positive_rate": 0.01,
+      "pr_auc": 0.9683,
+      "roc_auc": 0.998
+    }
+  },
+  "rupee_impact": {
+    "value_fraud_caught": 263357544.69,
+    "value_fraud_missed": 264449279.13,
+    "value_genuine_delayed": 264496992.81,
+    "fraud_events_caught": 1050,
+    "fraud_events_missed": 89,
+    "genuine_events_delayed": 47
+  },
+  "latency_ms": {
+    "mean_ms": 3.216,
+    "p50_ms": 3.141,
+    "p95_ms": 4.073,
+    "p99_ms": 4.794,
+    "max_ms": 20.046
+  },
+  "feature_importance": [
+    {
+      "feature": "ip_risk",
+      "importance": 0.11213
+    },
+    {
+      "feature": "payee_account_age_days",
+      "importance": 0.09255
+    },
+    {
+      "feature": "amount",
+      "importance": 0.08782
+    },
+    {
+      "feature": "amount_vs_payer_avg",
+      "importance": 0.07697
+    },
+    {
+      "feature": "payer_seconds_since_last",
+      "importance": 0.07543
+    },
+    {
+      "feature": "payer_unique_payees",
+      "importance": 0.06713
+    },
+    {
+      "feature": "hour",
+      "importance": 0.0592
+    },
+    {
+      "feature": "payee_prior_complaints",
+      "importance": 0.04707
+    },
+    {
+      "feature": "payer_value_24h",
+      "importance": 0.04319
+    },
+    {
+      "feature": "payee_links_to_fraud",
+      "importance": 0.03957
+    },
+    {
+      "feature": "payee_unique_payers_24h",
+      "importance": 0.03691
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 0.02734
+    },
+    {
+      "feature": "payee_dwell_time_s",
+      "importance": 0.02309
+    },
+    {
+      "feature": "payer_unusual_hour",
+      "importance": 0.02282
+    },
+    {
+      "feature": "payee_fan_in_24h",
+      "importance": 0.02165
+    },
+    {
+      "feature": "is_round_number",
+      "importance": 0.01846
+    },
+    {
+      "feature": "payee_inflow_outflow_ratio",
+      "importance": 0.01346
+    },
+    {
+      "feature": "payer_txn_count_24h",
+      "importance": 0.01335
+    },
+    {
+      "feature": "active_call",
+      "importance": 0.01202
+    },
+    {
+      "feature": "channel_COLLECT",
+      "importance": 0.01181
+    }
+  ],
+  "classification": {
+    "precision": 0.9572,
+    "recall": 0.9219,
+    "f1": 0.9392,
+    "true_positives": 1050,
+    "false_positives": 47,
+    "false_negatives": 89,
+    "true_negatives": 138515,
+    "false_positive_rate": 0.00034,
+    "pr_auc": 0.9683,
+    "roc_auc": 0.998,
+    "auc": 0.998
+  }
+}
