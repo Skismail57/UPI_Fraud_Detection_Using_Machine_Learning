@@ -53,6 +53,7 @@ data/*
 !data/.gitkeep
 *.parquet
 *.db
+*.db-journal
 *.sqlite
 *.sqlite3
 PS_20174392719_1491204439457_log.csv

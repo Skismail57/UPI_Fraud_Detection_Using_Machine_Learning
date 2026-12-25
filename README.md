@@ -8,10 +8,6 @@ India reported **19.45 lakh UPI fraud cases worth ₹1,701 crore** from April to
 
 > **Synthetic data only.** Live UPI data is private banking data and is not available to student or independent projects, so the platform generates its own realistic stream (users, merchants, devices and scripted scams). It **never** collects a real UPI PIN, OTP or bank detail; every identifier is fictional (`user123@demo`) under a fictional bank and app name.
 
-| Live demo | Walkthrough | Identity |
-| --- | --- | --- |
-| _add your deployment URL_ | _add your 2-minute video link_ | signs in as **Fraud Analyst** · **Demo** (read-only) |
-
 ---
 
 ## Table of contents
@@ -204,7 +200,7 @@ _Also used in the ML stack (no public brand mark):_ **LightGBM** (the served gra
 | <img src="https://cdn.simpleicons.org/npm/CB3837" width="30" height="30" alt="npm" /> | **npm** | Installs and scripts for the frontend. |
 | <img src="https://cdn.simpleicons.org/docker/2496ED" width="30" height="30" alt="Docker" /> | **Docker** | Containerises the API and the web app; `docker compose up` runs the full stack. |
 | <img src="https://cdn.simpleicons.org/git/F05032" width="30" height="30" alt="Git" /> | **Git** | Version control. |
-| <img src="https://cdn.simpleicons.org/github/888888" width="30" height="30" alt="GitHub" /> | **GitHub** | Source hosting and the README/portfolio surface. |
+| <img src="https://cdn.simpleicons.org/github/888888" width="30" height="30" alt="GitHub" /> | **GitHub** | Source hosting and the README surface. |
 
 _Optional, production-shaped path:_ <img src="https://cdn.simpleicons.org/apachekafka/888888" width="18" height="18" alt="Kafka" /> **Apache Kafka** (durable event bus), <img src="https://cdn.simpleicons.org/redis/DC382D" width="18" height="18" alt="Redis" /> **Redis** (feature cache / stream counters), <img src="https://cdn.simpleicons.org/postgresql/4169E1" width="18" height="18" alt="PostgreSQL" /> **PostgreSQL** (records).
 
@@ -267,7 +263,7 @@ Copy [`backend/.env.example`](backend/.env.example) to `backend/.env` and adjust
 
 ## Security and authorisation
 
-This is a **portfolio / research prototype on synthetic data**, published for viewing only — see [License](#license). The application itself is hardened so that visitors cannot reconfigure it:
+This is a **research prototype on synthetic data** — see [License](#license). The application itself is hardened so that visitors cannot reconfigure it:
 
 **Owner-gated configuration (enforced in the backend, not by hiding buttons).**
 
@@ -361,7 +357,7 @@ Every capture below is from the running app on **synthetic data**. Each name is 
 The default landing screen. KPI cards (payments, fraud rate, rupees blocked, p95 latency), the decision-mix donut, the fraud-rate trend and the newest flagged payments are all recomputed from **persisted rows** on every request — never random numbers.
 
 ### Command Center — live transaction stream
-![Command Center live stream](./Github%20Readme%20Screenshots/ommand-center-live-stream.png)
+![Command Center live stream](./Github%20Readme%20Screenshots/Command-center-live-stream.png)
 
 The real-time feed. Every payment scored by the simulator or the Customer App is pushed over a **WebSocket** and slides in with its decision, risk score and top reason — the same value you see when you open the transaction.
 
@@ -420,28 +416,27 @@ The centre of the demo: a mock UPI payer with one-tap scam buttons (SIM swap, mu
 
 The payer's view of a stopped payment: the graded action, the plain-language reason and the next step — so a flagged payment is explained to the user rather than silently failing.
 
-### Scam Checker — message risk
-![Scam Checker](./Github%20Readme%20Screenshots/scam-checker.png)
+### Scam Checker — message risk verdicts
 
-Paste a suspicious SMS or payment note and get a risk verdict with the matched signals. Runs in English, Hindi and Hinglish.
+Paste a suspicious SMS or payment note and get a risk verdict with the matched signals. It runs in English, Hindi and Hinglish — the four captures below show the checker catching different scams.
 
-### Scam Checker — digital-arrest message
-![Scam Checker digital arrest](./Github%20Readme%20Screenshots/scam-checker-digital-arrest.png)
+#### Digital-arrest message
+![Scam Checker digital arrest](./Github%20Readme%20Screenshots/scam-checker-verdict-digital-arrest.png)
 
 An English "digital arrest" / fake-officer message flagged as high risk.
 
-### Scam Checker — Hindi KYC fraud
-![Scam Checker Hindi KYC](./Github%20Readme%20Screenshots/scam-checker-hindi-kyc.png)
+#### Hindi KYC fraud
+![Scam Checker Hindi KYC](./Github%20Readme%20Screenshots/scam-checker-verdict-hindi-kyc.png)
 
 A Hindi KYC-fraud message flagged — the checker is not English-only.
 
-### Scam Checker — Hinglish QR scam
-![Scam Checker Hinglish QR](./Github%20Readme%20Screenshots/scam-checker-hinglish-qr.png)
+#### Hinglish QR scam
+![Scam Checker Hinglish QR](./Github%20Readme%20Screenshots/scam-checker-verdict-hinglish-qr.png)
 
 A Hinglish (Hindi + English) QR-scam message flagged, matching how real messages are written.
 
-### Scam Checker — fake refund link
-![Scam Checker refund link](./Github%20Readme%20Screenshots/scam-checker-refund-link.png)
+#### Fake refund link
+![Scam Checker refund link](./Github%20Readme%20Screenshots/scam-checker-verdict-refund-link.png)
 
 A fake refund / payment-link message flagged.
 
@@ -449,15 +444,15 @@ A fake refund / payment-link message flagged.
 
 ## License
 
-**Proprietary — all rights reserved. No use without written permission.**
+Released under the **MIT License**. You are free to use, copy, modify, merge, publish, distribute, sublicense and sell copies of this software, provided the copyright notice and this permission notice are included in all copies or substantial portions. The software is provided **"as is"**, without warranty of any kind.
 
-This repository (code, models, datasets, documentation, designs and screenshots) is the exclusive property of the copyright holder. Copying, forking, cloning, mirroring, re-uploading, deploying, training on, or using any part of it — for any purpose, commercial or non-commercial — requires prior, explicit, written authorisation. Viewing the repository does **not** grant a licence. See the full [LICENSE](LICENSE) for the exact terms.
+See the full [LICENSE](LICENSE) for the exact terms.
 
-> © 2026 S K Ismail. All Rights Reserved.
+> © 2026 S K Ismail
 
 ---
 
 ## Author
 
 **S K Ismail**
-Built as an end-to-end, honest-about-its-limits fraud-detection portfolio project.
+Built as an end-to-end, honest-about-its-limits fraud-detection project.
